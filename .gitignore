@@ -1,4 +1,3 @@
-
 .env*
 !.env.example
 .dev.vars*
@@ -15,3 +14,5 @@ screenshots/
 *.db
 *.sqlite*
 .DS_Store
+*.jar
+captures/

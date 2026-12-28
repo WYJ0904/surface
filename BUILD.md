@@ -23,3 +23,9 @@ py -m venv .venv
 - `audit.py` 检查 ZIP、材质清单、RGBA 尺寸、法线范围、金属编号、矿脉比例和选定自然材质的边界差分。接缝统计只覆盖应连续的自然表面，砖缝、木板端部、玻璃包边等属于设计边界。
 
 参考 [shaderLABS 材质规范](https://shaderlabs.org/wiki/LabPBR_Material_Standard)。适配器保留 Littoral 的光源、反射追踪、雨滴和玻璃路径。自定义处理仅写入输出光影中的 `shaders/lib/frag.glsl`。
+
+## 可选画面测试
+
+`py lab/build.py` 在本地 Minecraft Java 26.4.1、Fabric Loader 0.20.1、JDK 25 环境编译 `build/surface_lab.jar`。默认读取 Windows 下的 `%APPDATA%/.minecraft`，可指定 MC_HOME、MC_INSTANCE 和 MC_JDK。材质生成和审计无需该模组。
+
+仅在全新测试实例加载它，设置 JVM 参数 `-Dmode=probe`。测试客户端会隐藏窗口，自动创建或打开 Quay 世界，读取并删除工作目录中的 `probe.txt`。只用自己的测试命令，例如单行 `shot sample`，检查 `captures/probe/`。测试后向同一指令文件写入单行 `quit` 以退出客户端。勿将采集模组复制进日常游戏或与其他测试模组混装。
